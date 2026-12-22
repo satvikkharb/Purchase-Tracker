@@ -78,6 +78,12 @@ export function AddProduct({
         <div className="mt-3 rounded-xl border border-line p-3 text-sm">
           <p className="font-semibold text-bad">✕ Can&apos;t track this one yet</p>
           <p className="mt-1 text-muted">{result.message}</p>
+          {result.reason === "blocked" && (
+            <p className="mt-1 text-muted">
+              {result.site} actively blocks automated readers, so this app can&apos;t see its prices. The same
+              product on another store (Myntra, Ajio, Amazon…) usually works.
+            </p>
+          )}
         </div>
       )}
 
