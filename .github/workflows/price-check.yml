@@ -1,0 +1,16 @@
+# Free alternative to Vercel Cron: Hobby plans only allow one cron run per day,
+# so this triggers the same endpoint 4x a day (00:30, 06:30, 12:30, 18:30 UTC).
+# Add repo secrets APP_URL (e.g. https://your-app.vercel.app) and CRON_SECRET.
+name: price-check
+on:
+  schedule:
+    - cron: "30 0,6,12,18 * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl --fail --silent --show-error --max-time 290 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.APP_URL }}/api/cron/check"

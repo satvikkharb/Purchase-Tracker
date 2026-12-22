@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --ink: #1c1b19;
+  --muted: #76716a;
+  --line: #e8e4de;
+  --accent: #1f6f5c;
+  --accent-ink: #ffffff;
+  --good: #1f6f5c;
+  --warn: #b4690e;
+  --bad: #b3372d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14130f;
+    --surface: #1d1b17;
+    --ink: #efece6;
+    --muted: #9a948a;
+    --line: #2f2c26;
+    --accent: #52b79c;
+    --accent-ink: #0c1713;
+    --good: #52b79c;
+    --warn: #e0a24c;
+    --bad: #e5746a;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  border-radius: 10px; padding: .5rem .9rem; font-size: .875rem; font-weight: 600;
+  border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-primary:hover { filter: brightness(1.08); border-color: var(--accent); }
+.btn-danger { color: var(--bad); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.label { font-size: .75rem; font-weight: 600; color: var(--muted); margin-bottom: .25rem; display: block; }
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px;
+  padding: .3rem .75rem; font-size: .8rem; font-weight: 500;
+  border: 1px solid var(--line); background: var(--surface); white-space: nowrap;
+}
+.chip[data-on="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
